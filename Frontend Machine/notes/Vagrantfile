@@ -1,15 +1,17 @@
 Vagrant.configure("2") do |config|
 
-    config.vm.box = "alvistack/ubuntu-22.04"
-    config.vm.hostname = "frontend"
-    config.vm.network "private_network", type: "static", ip: "192.168.33.12"
-    config.vm.network "forwarded_port", guest: 3000, host: 8000, host_ip: "127.0.0.1"
+  config.vm.box = "alvistack/ubuntu-22.04"
+  config.vm.hostname = "frontend"
 
-    config.vm.synced_folder ".", "/var/www/"
-    
-    config.vm.provision "shell", path: "./../scripts/node-ubuntu.sh"
-    config.vm.provision "shell", path: "./../scripts/yarn-install.sh"
-    config.vm.provision "shell", path: "./../scripts/port_rule.sh"
-    config.vm.provision "shell", path: "./../scripts/frontend_run.sh"
-  end
+  # Read frontend IP from environment variable, fallback to default if not set
+  frontend_ip = ENV['FRONTEND_HOST'] || 'Frontend machine ip address'
+  config.vm.network "private_network", type: "static", ip: frontend_ip
+  config.vm.network "forwarded_port", guest: 3000, host: 8000, host_ip: "127.0.0.1"
+
+  config.vm.synced_folder ".", "/var/www/"
   
+  config.vm.provision "shell", path: "./../scripts/node-ubuntu.sh"
+  config.vm.provision "shell", path: "./../scripts/yarn-install.sh"
+  config.vm.provision "shell", path: "./../scripts/port_rule.sh"
+  config.vm.provision "shell", path: "./../scripts/frontend_run.sh"
+end

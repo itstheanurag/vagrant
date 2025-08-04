@@ -3,9 +3,10 @@ Vagrant.configure("2") do |config|
   config.vm.box = "alvistack/ubuntu-22.04"
   config.vm.hostname = "backend"
 
+  # Read IP from environment variable, fallback to default if not set
+  backend_ip = ENV['BACKEND_HOST'] || 'your backend host ip address'
+  config.vm.network "private_network", type: "static", ip: backend_ip
 
-  config.vm.network "private_network", type: "static", ip: "192.168.33.11"
-  
   config.vm.network "forwarded_port", guest: 3001, host: 3333, host_ip: "127.0.0.1"
 
   config.vm.synced_folder ".", "/var/www/"

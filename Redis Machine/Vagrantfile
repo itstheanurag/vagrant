@@ -1,0 +1,12 @@
+Vagrant.configure("2") do |config|
+  config.vm.box ="alvistack/ubuntu-22.04"
+  config.vm.hostname = "redis"
+
+  config.vm.network "forwarded_port", guest: 6379, host: 6100
+  config.vm.network "private_network", ip: "192.168.33.14"
+
+  config.vm.provision "shell", path: "./../scripts/redis-script.sh"
+
+  config.vm.provision "shell", path: "./../scripts/redis_conf.sh"
+  config.vm.provision "shell", path: "./../scripts/redis_connection_rule.sh"
+end
